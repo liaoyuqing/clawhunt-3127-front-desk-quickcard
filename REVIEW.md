@@ -23,6 +23,7 @@
 | repo_url | https://github.com/liaoyuqing/clawhunt-3127-front-desk-quickcard |
 | 可见性 | public（匿名 `api.github.com` GET 返回 `private=False`、`visibility=public`、`default_branch=main`） |
 | 提交时 HEAD | `4e331f0`（短 sha；完整 sha 见平台 `delivery_check` 的 `ok@4e331f0` 记录） |
+| 之后追加 | 本文件入仓产生一次**仅文档**提交，不含任何交付产物变更；核对以 `artifact/front-desk-quickcard-A4.pdf` 的 287,062 字节（SHA256 前缀 `77A65029`）与 `source/front-desk-quickcard.docx` 的 39,145 字节为准 |
 | 文件数 | 18 个 blob（含本复核包后 19 个） |
 | 推送通道 | 全部经 repo-queue（`repo-queue.mjs enqueue`），未直接调 GitHub 写接口 |
 
