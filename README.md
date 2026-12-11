@@ -19,12 +19,14 @@
     ├─ scripts/
     │   ├─ generate.py                      # 生成 docx 源文件（可复现）
     │   ├─ verify.py                        # 自检脚本：四条验收标准逐条断言
-    │   └─ scan.py                          # 内容扫描：未完成标记与密钥/地址特征
+    │   ├─ scan.py                          # 内容扫描：未完成标记与密钥/地址特征
+    │   └─ check_frontcard.py               # 交付核对器：按模式逐条跑四条验收标准
     ├─ docs/
     │   └─ checks/
     │       ├─ ac-states.log                # 逐条 AC 的期望值 / 实测值 / 证据文件
     │       ├─ verify-run.log               # verify.py 实跑输出
     │       ├─ scan.log                     # scan.py 实跑输出
+    │       ├─ check-frontcard-run.log      # check_frontcard.py 五种模式实跑输出
     │       ├─ layout.log                   # PDF 页面尺寸与内容边界实测
     │       └─ page1.png / page2.png        # 两页渲染图（人工目视核对用）
     └─ README.md
@@ -53,6 +55,11 @@
 
     python scripts/verify.py      # 全部断言通过打印 VERIFY_OK 并 exit 0
     python scripts/scan.py        # 无未完成标记与密钥特征打印 SCAN_OK 并 exit 0
+    python scripts/check_frontcard.py            # 四条验收标准全跑，打印 CHECK_OK 并 exit 0
+    python scripts/check_frontcard.py --font     # 只跑第 1 条：页数与正文字号
+    python scripts/check_frontcard.py --ops      # 只跑第 2 条：三个操作的步数
+    python scripts/check_frontcard.py --exceptions  # 只跑第 3 条：八个场景的三项
+    python scripts/check_frontcard.py --privacy  # 只跑第 4 条：电话与人名
 
 verify.py 的断言项：
 
@@ -77,6 +84,10 @@ verify.py 的断言项：
 | 升级岗位列表 | 会员经理 / 招商顾问 / 运营主管 / 物业与安保 |
 | 卡片内电话号码命中数 | == 0 |
 | 卡片内人名命中数 | == 0 |
+
+check_frontcard.py 输出这些字面量，便于逐项核对：`pages`、`min_body_pt`、`min_body_pt_measured`、`font_below_9pt`、`pdf_pages`、`pdf_min_pt`、`ops`、`max_steps`、`over_5_steps`、`exceptions`、`missing_say`、`missing_act`、`missing_escalate`、`escalation_roles`、`phone_hits`、`person_name_hits`。其中 `min_body_pt` 为验收下限本身，紧随其后的 `min_body_pt_measured` 才是从源文件量出来的值，两者分开打印，避免把要求当成实测结果。
+
+scan.py 只扫文本类文件（.md/.py/.txt/.json/.yml/.yaml/.cfg/.ini），不扫 docs/checks 下的运行日志：日志是本扫描器自己的输出，一旦某次运行记下命中行，后续运行就会自我命中、失去幂等性。日志正文改由 verify.py 与 check_frontcard.py 的内容断言覆盖。
 
 ## 校验方法
 

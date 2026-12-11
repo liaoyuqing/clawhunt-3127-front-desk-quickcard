@@ -1,0 +1,95 @@
+﻿# check_frontcard.py real runs -- generated 2026-12-11 13:25:58 +08:00
+
+=== python scripts/check_frontcard.py (default, all four ACs) ===
+--- AC1 pages and body font size (read from the source file) ---
+pages=2
+min_body_pt=9
+min_body_pt_measured=10.0
+font_below_9pt=0
+pdf_pages=2
+pdf_min_pt=10.0
+--- AC2 front-page operations ---
+ops=3
+max_steps=4
+over_5_steps=0
+ops_detail: 访客登记 4 预约核验 3 活动签到 4
+   op1 访客登记 declared=4 actual=4
+   op2 预约核验 declared=3 actual=3
+   op3 活动签到 declared=4 actual=4
+--- AC3 back-page exception scripts ---
+exceptions=8
+missing_say=0
+missing_act=0
+missing_escalate=0
+escalation_roles=4
+   EX-01 核验码无效
+   EX-02 预约已取消
+   EX-03 访客提前 30 分钟以上到达
+   EX-04 未报名却要求入场
+   EX-05 候补用户到场
+   EX-06 访客要求参观会员办公区
+   EX-07 访客询问价格折扣
+   EX-08 会员投诉洽谈室安排
+--- AC4 no telephone number, no personal name ---
+phone_hits=0
+person_name_hits=0
+--------------------------------------------------------
+failed_checks=0
+CHECK_OK
+exit=0
+
+=== --font ===
+--- AC1 pages and body font size (read from the source file) ---
+pages=2
+min_body_pt=9
+min_body_pt_measured=10.0
+font_below_9pt=0
+pdf_pages=2
+pdf_min_pt=10.0
+--------------------------------------------------------
+failed_checks=0
+CHECK_OK
+exit=0
+
+=== --ops ===
+--- AC2 front-page operations ---
+ops=3
+max_steps=4
+over_5_steps=0
+ops_detail: 访客登记 4 预约核验 3 活动签到 4
+   op1 访客登记 declared=4 actual=4
+   op2 预约核验 declared=3 actual=3
+   op3 活动签到 declared=4 actual=4
+--------------------------------------------------------
+failed_checks=0
+CHECK_OK
+exit=0
+
+=== --exceptions ===
+--- AC3 back-page exception scripts ---
+exceptions=8
+missing_say=0
+missing_act=0
+missing_escalate=0
+escalation_roles=4
+   EX-01 核验码无效
+   EX-02 预约已取消
+   EX-03 访客提前 30 分钟以上到达
+   EX-04 未报名却要求入场
+   EX-05 候补用户到场
+   EX-06 访客要求参观会员办公区
+   EX-07 访客询问价格折扣
+   EX-08 会员投诉洽谈室安排
+--------------------------------------------------------
+failed_checks=0
+CHECK_OK
+exit=0
+
+=== --privacy ===
+--- AC4 no telephone number, no personal name ---
+phone_hits=0
+person_name_hits=0
+--------------------------------------------------------
+failed_checks=0
+CHECK_OK
+exit=0
