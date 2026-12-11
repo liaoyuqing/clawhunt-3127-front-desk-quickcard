@@ -1,0 +1,38 @@
+﻿[PASS] docx_source_pages | expected=2 actual=2
+[PASS] docx_min_font_pt | expected=>=9.0 actual=10.0
+[PASS] docx_runs_below_9pt | expected=0 actual=0
+[PASS] pdf_pages | expected=2 actual=2
+[PASS] pdf_min_font_pt | expected=>=9.0 actual=10.0
+[PASS] front_operations | expected=3 actual=3
+[PASS] max_steps_per_operation | expected=<=5 actual=4
+[PASS] operations_over_5_steps | expected=0 actual=0
+[PASS] declared_step_count_mismatch | expected=0 actual=0
+   op1 访客登记 steps=4
+   op2 预约核验 steps=3
+   op3 活动签到 steps=4
+[PASS] front_home_entry[访客登记] | expected=>=1 actual=3
+[PASS] front_home_entry[预约核验] | expected=>=1 actual=3
+[PASS] front_home_entry[活动签到] | expected=>=1 actual=3
+[PASS] front_home_entry[今日访客] | expected=>=1 actual=2
+[PASS] exception_scenarios | expected=8 actual=8
+[PASS] exception_codes | expected=EX-01..EX-08 actual=01,02,03,04,05,06,07,08
+[PASS] missing_say | expected=0 actual=0
+[PASS] missing_act | expected=0 actual=0
+[PASS] missing_escalate | expected=0 actual=0
+   01 核验码无效 say=True act=True esc=会员经理
+   02 预约已取消 say=True act=True esc=会员经理
+   03 访客提前 30 分钟以上到达 say=True act=True esc=运营主管
+   04 未报名却要求入场 say=True act=True esc=运营主管
+   05 候补用户到场 say=True act=True esc=运营主管
+   06 访客要求参观会员办公区 say=True act=True esc=物业与安保
+   07 访客询问价格折扣 say=True act=True esc=招商顾问
+   08 会员投诉洽谈室安排 say=True act=True esc=运营主管
+[PASS] escalation_target_not_a_role | expected=0 actual=0
+[PASS] escalation_roles | expected=4 actual=4
+[PASS] escalation_roles_listed | expected=['会员经理', '招商顾问', '运营主管', '物业与安保'] actual=['会员经理', '招商顾问', '运营主管', '物业与安保']
+[PASS] escalation_roles_extra | expected=0 actual=0
+[PASS] phone_hits | expected=0 actual=0
+[PASS] person_name_hits | expected=0 actual=0
+[PASS] card_has_no_long_digit_runs | expected=0 actual=0
+------------------------------------------------------------
+VERIFY_OK
