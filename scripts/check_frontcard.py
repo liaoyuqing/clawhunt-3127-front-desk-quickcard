@@ -16,7 +16,7 @@ Modes:
 
 Usage:
   python scripts/check_frontcard.py
-  python scripts/check_frontcard.py source/front-desk-quickcard.docx dist/front-desk-quickcard-A4.pdf
+  python scripts/check_frontcard.py source/front-desk-quickcard.docx artifact/front-desk-quickcard-A4.pdf
   python scripts/check_frontcard.py --ops
 
 Exits 0 and prints CHECK_OK when every assertion in the requested mode holds,
@@ -33,7 +33,7 @@ sys.path.insert(0, HERE)
 import verify as V  # noqa: E402  (local sibling module, parsing logic lives there)
 
 DEFAULT_DOCX = os.path.join(REPO, 'source', 'front-desk-quickcard.docx')
-DEFAULT_PDF = os.path.join(REPO, 'dist', 'front-desk-quickcard-A4.pdf')
+DEFAULT_PDF = os.path.join(REPO, 'artifact', 'front-desk-quickcard-A4.pdf')
 
 AC1_FLOOR_PT = 9
 MAX_STEPS = 5

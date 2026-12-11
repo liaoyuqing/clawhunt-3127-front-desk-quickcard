@@ -20,7 +20,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 DOCX = os.path.join(REPO, "source", "front-desk-quickcard.docx")
-PDF = os.path.join(REPO, "dist", "front-desk-quickcard-A4.pdf")
+PDF = os.path.join(REPO, "artifact", "front-desk-quickcard-A4.pdf")
 
 MIN_BODY_PT = 9.0
 MAX_STEPS = 5

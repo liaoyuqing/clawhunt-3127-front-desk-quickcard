@@ -11,7 +11,7 @@ import pdfplumber
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-PDF = os.path.join(REPO, "dist", "front-desk-quickcard-A4.pdf")
+PDF = os.path.join(REPO, "artifact", "front-desk-quickcard-A4.pdf")
 OUT = os.path.join(REPO, "docs", "checks", "layout.log")
 
 

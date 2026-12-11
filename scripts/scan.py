@@ -93,13 +93,13 @@ def main():
         except Exception as exc:  # noqa: BLE001
             print("docx scan warning:", exc)
 
-    pdf = os.path.join(REPO, "dist", "front-desk-quickcard-A4.pdf")
+    pdf = os.path.join(REPO, "artifact", "front-desk-quickcard-A4.pdf")
     if os.path.exists(pdf):
         try:
             import pdfplumber
             with pdfplumber.open(pdf) as pdfdoc:
                 text = "\n".join((pg.extract_text() or "") for pg in pdfdoc.pages)
-            scan_text("dist/front-desk-quickcard-A4.pdf", text)
+            scan_text("artifact/front-desk-quickcard-A4.pdf", text)
         except Exception as exc:  # noqa: BLE001
             print("pdf scan warning:", exc)
 

@@ -1,6 +1,3 @@
-# check_frontcard.py real run — default + four mode runs (2026-12-11, repo root)
-
-===== python scripts/check_frontcard.py    # default: all four checks =====
 --- AC1 pages and body font size (read from the source file) ---
 pages=2
 min_body_pt=9
@@ -38,9 +35,8 @@ person_name_hits=0
 --------------------------------------------------------
 failed_checks=0
 CHECK_OK
-EXIT=0
 
-===== python scripts/check_frontcard.py --font =====
+--- mode: font ---
 --- AC1 pages and body font size (read from the source file) ---
 pages=2
 min_body_pt=9
@@ -51,9 +47,8 @@ pdf_min_pt=10.0
 --------------------------------------------------------
 failed_checks=0
 CHECK_OK
-EXIT=0
 
-===== python scripts/check_frontcard.py --ops =====
+--- mode: ops ---
 --- AC2 front-page operations ---
 ops=3
 max_steps=4
@@ -65,9 +60,8 @@ ops_detail: 访客登记 4 预约核验 3 活动签到 4
 --------------------------------------------------------
 failed_checks=0
 CHECK_OK
-EXIT=0
 
-===== python scripts/check_frontcard.py --exceptions =====
+--- mode: exceptions ---
 --- AC3 back-page exception scripts ---
 exceptions=8
 missing_say=0
@@ -87,14 +81,11 @@ front_page_escalation_lines=0
 --------------------------------------------------------
 failed_checks=0
 CHECK_OK
-EXIT=0
 
-===== python scripts/check_frontcard.py --privacy =====
+--- mode: privacy ---
 --- AC4 no telephone number, no personal name ---
 phone_hits=0
 person_name_hits=0
 --------------------------------------------------------
 failed_checks=0
 CHECK_OK
-EXIT=0
-

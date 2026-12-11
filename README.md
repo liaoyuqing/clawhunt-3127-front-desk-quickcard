@@ -14,7 +14,7 @@
     repo/
     ├─ source/
     │   └─ front-desk-quickcard.docx        # 可编辑 Word 源文件（生成脚本产物）
-    ├─ dist/
+    ├─ artifact/
     │   └─ front-desk-quickcard-A4.pdf     # A4 双面 PDF 打印稿
     ├─ scripts/
     │   ├─ generate.py                      # 生成 docx 源文件（可复现）
@@ -44,7 +44,7 @@
 
 导出 PDF 使用 LibreOffice 无头模式转换（本机 soffice 位于 C:\Program Files\LibreOffice\program\soffice.exe）：
 
-    soffice --headless --norestore --convert-to pdf --outdir dist source/front-desk-quickcard.docx
+    soffice --headless --norestore --convert-to pdf --outdir artifact source/front-desk-quickcard.docx
 
 转换产物名为 front-desk-quickcard.pdf，重命名为 front-desk-quickcard-A4.pdf 即打印稿。
 
