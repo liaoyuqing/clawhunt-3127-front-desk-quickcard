@@ -28,6 +28,7 @@
     │       ├─ scan.log                     # scan.py 实跑输出
     │       ├─ check-frontcard-run.log      # check_frontcard.py 五种模式实跑输出
     │       ├─ layout.log                   # PDF 页面尺寸与内容边界实测
+    │       ├─ repo-anon.log                # 不带认证头的匿名 GET 实测（仓库公开可读）
     │       └─ page1.png / page2.png        # 两页渲染图（人工目视核对用）
     └─ README.md
 

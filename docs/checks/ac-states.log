@@ -21,3 +21,11 @@ AC4 | 卡片中不出现任何人名 | 人名命中数 == 0 | person_name_hits=0
 交付 | 黑白打印可读 | 全部为黑字白底，无灰底承载关键信息 | 源文件未设置任何底纹或彩色文字；PDF 页面为纯白底 | source/front-desk-quickcard.docx；dist/front-desk-quickcard-A4.pdf
 交付 | 内容为虚构示例、无客户名称 | 命中客户名称与真实信息 == 0 | scan_hits=0（未完成标记与密钥/地址特征扫描全清） | docs/checks/scan.log
 交付 | 两页内容不溢出页面 | 正文块全部落在页边距内 | 正面内容底边 y=731pt、背面 y=767pt，均小于可排版下限 811pt | docs/checks/layout.log
+# 交叉核对：scripts/check_frontcard.py（独立于 verify.py 的第二套判据，2026-12-11 13:26 实跑，五种模式全部 CHECK_OK）
+# 证据：docs/checks/check-frontcard-run.log
+AC1 | 页数与字号（第二套判据） | pages == 2；min_body_pt_measured >= 9；font_below_9pt == 0 | pages=2；min_body_pt=9（验收下限字面量）；min_body_pt_measured=10.0；font_below_9pt=0；pdf_pages=2；pdf_min_pt=10.0 | docs/checks/check-frontcard-run.log
+AC2 | 三个操作步数（第二套判据） | ops == 3；max_steps <= 5；over_5_steps == 0；标题声明步数 == 实际步数 | ops=3；max_steps=4；over_5_steps=0；ops_detail: 访客登记 4 预约核验 3 活动签到 4；declared/actual 三条全部一致 | docs/checks/check-frontcard-run.log
+AC3 | 八个场景三项（第二套判据） | exceptions == 8；missing_say/act/escalate == 0；escalation_roles == 4；每条升级对象属于四类岗位 | exceptions=8；missing_say=0；missing_act=0；missing_escalate=0；escalation_roles=4；EX-01..EX-08 逐条通过岗位判定 | docs/checks/check-frontcard-run.log
+AC4 | 电话与人名（第二套判据） | phone_hits == 0；person_name_hits == 0 | phone_hits=0；person_name_hits=0 | docs/checks/check-frontcard-run.log
+
+# 匿名可达：仓库对不带认证头的 GET 返回 200（raw 与 api 两路），证据见 docs/checks/repo-anon.log

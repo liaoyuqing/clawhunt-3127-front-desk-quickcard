@@ -1,0 +1,37 @@
+# 3127 匿名可达取证 -- 2026-12-11 13:36~13:37 +08:00
+# 方法：curl.exe 逐 URL 直接 GET，不带任何认证头（不发 Authorization、不读 git credential），仅带 User-Agent: curl/8。
+# 状态码与字节数取自 curl -w '%{http_code}|%{size_download}' 的实测输出，未手写估计。
+# 被核对的远端 HEAD：2b0f999edea238384eb8684a18e92f934294dc45（队列请求 rq-mxijukxm-dnr2p0，push_method=rest，anon_ok=true）
+
+STATUS  BYTES   文件 / URL
+200     233684 仓库首页 HTML（第二次尝试；第一次 40s 超时 0 字节，见文末）
+                 https://github.com/liaoyuqing/clawhunt-3127-front-desk-quickcard
+200     6341   运行与验证说明
+                 https://raw.githubusercontent.com/liaoyuqing/clawhunt-3127-front-desk-quickcard/main/README.md
+200     11110  主自检脚本
+                 https://raw.githubusercontent.com/liaoyuqing/clawhunt-3127-front-desk-quickcard/main/scripts/verify.py
+200     9207   交付核对脚本（提案承诺的脚本名）
+                 https://raw.githubusercontent.com/liaoyuqing/clawhunt-3127-front-desk-quickcard/main/scripts/check_frontcard.py
+200     4255   禁词与密钥特征扫描
+                 https://raw.githubusercontent.com/liaoyuqing/clawhunt-3127-front-desk-quickcard/main/scripts/scan.py
+200     39082  可编辑源文件
+                 https://raw.githubusercontent.com/liaoyuqing/clawhunt-3127-front-desk-quickcard/main/source/front-desk-quickcard.docx
+200     286034 A4 双面 PDF 打印稿
+                 https://raw.githubusercontent.com/liaoyuqing/clawhunt-3127-front-desk-quickcard/main/dist/front-desk-quickcard-A4.pdf
+
+# 仓库可见性（同样是不带认证头的匿名 GET）：
+#   GET https://api.github.com/repos/liaoyuqing/clawhunt-3127-front-desk-quickcard
+#       -> private=False  visibility=public  default_branch=main  pushed_at=2026-12-11T05:33:56Z
+#   GET .../commits/main
+#       -> sha=2b0f999edea238384eb8684a18e92f934294dc45  message='deliver: sync from local (rest fallback)'
+#   GET .../git/trees/main?recursive=1 -> 19 项，含 dist/front-desk-quickcard-A4.pdf(286034)、source/front-desk-quickcard.docx(39082)、scripts/check_frontcard.py(9207)
+#   GET .../contents/README.md -> size=6341  sha=4bf5795c23737a78e3a77f21117df7eef4677c5c（与本地文件一致）
+#   注：早先 raw 返回 4844 字节是 CDN 缓存了上一版 README，稍后复取即与 api 报告的 6341 一致。
+
+# 网络抖动记录：github.com 的 HTML 页面在本机链路上间歇性超时
+#   第 1 次：curl (28) Operation timed out after 40004 ms, 000|0
+#   第 2 次：200|233684，用时 8.1s
+# 同期 raw.githubusercontent.com 与 api.github.com 全部 200。属本机到 github.com 的链路抖动，与仓库可见性无关；
+# 匿名可读这一结论由 raw（7 个 URL 全 200）与 api（private=False）两路独立证据共同支撑。
+
+# 结论：REPO_ANON_OK —— 仓库公开，未登录可直接读取关键文件
