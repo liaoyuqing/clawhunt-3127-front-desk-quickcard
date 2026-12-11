@@ -1,4 +1,6 @@
-﻿[PASS] docx_source_pages | expected=2 actual=2
+# python scripts/verify.py  (repo root, 2026-12-11)
+
+[PASS] docx_source_pages | expected=2 actual=2
 [PASS] docx_min_font_pt | expected=>=9.0 actual=10.0
 [PASS] docx_runs_below_9pt | expected=0 actual=0
 [PASS] pdf_pages | expected=2 actual=2
@@ -31,8 +33,11 @@
 [PASS] escalation_roles | expected=4 actual=4
 [PASS] escalation_roles_listed | expected=['会员经理', '招商顾问', '运营主管', '物业与安保'] actual=['会员经理', '招商顾问', '运营主管', '物业与安保']
 [PASS] escalation_roles_extra | expected=0 actual=0
+[PASS] escalation_block_is_last_on_back | expected=True actual=True
+[PASS] front_page_has_no_escalation_list | expected=0 actual=0
 [PASS] phone_hits | expected=0 actual=0
 [PASS] person_name_hits | expected=0 actual=0
 [PASS] card_has_no_long_digit_runs | expected=0 actual=0
 ------------------------------------------------------------
 VERIFY_OK
+EXIT=0

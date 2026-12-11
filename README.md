@@ -5,7 +5,7 @@
 一张 A4 双面速查卡，供前台接待岗贴在前台或放进 Pad 保护套：
 
 - **正面**：Pad 首页 4 个入口（访客登记、预约核验、活动签到、今日访客）中选 3 个高频操作，每个操作不超过 5 步。
-- **背面**：8 个常见异常场景，每条写「先说什么 / 再做什么 / 转给谁」三项，底部列 4 类升级岗位与 3 条前台红线。
+- **背面**：8 个常见异常场景，每条写「先说什么 / 再做什么 / 转给谁」三项；3 条前台红线与虚构内容说明之后，**整张卡片的最底部（背面页尾）单列 4 类升级岗位**，正面不重复列这份名单。
 
 正文最小字号 10pt（验收要求不小于 9pt），黑白打印可读。
 
@@ -20,7 +20,9 @@
     │   ├─ generate.py                      # 生成 docx 源文件（可复现）
     │   ├─ verify.py                        # 自检脚本：四条验收标准逐条断言
     │   ├─ scan.py                          # 内容扫描：未完成标记与密钥/地址特征
-    │   └─ check_frontcard.py               # 交付核对器：按模式逐条跑四条验收标准
+    │   ├─ check_frontcard.py               # 交付核对器：按模式逐条跑四条验收标准
+    │   ├─ layout_log.py                    # 从 PDF 写 docs/checks/layout.log（每行文本的坐标）
+    │   └─ render_pages.py                  # 两页 PDF 渲染成 docs/checks/page1.png / page2.png
     ├─ docs/
     │   └─ checks/
     │       ├─ ac-states.log                # 逐条 AC 的期望值 / 实测值 / 证据文件
@@ -83,12 +85,16 @@ verify.py 的断言项：
 | 缺「转给谁」的场景数 | == 0 |
 | 升级对象不是四类岗位之一的场景数 | == 0 |
 | 升级岗位列表 | 会员经理 / 招商顾问 / 运营主管 / 物业与安保 |
+| 背面最后一个非空段落是否为升级岗位行（卡片最底部） | True |
+| 正面出现升级岗位清单的行数（正面不得重复列） | == 0 |
 | 卡片内电话号码命中数 | == 0 |
 | 卡片内人名命中数 | == 0 |
 
-check_frontcard.py 输出这些字面量，便于逐项核对：`pages`、`min_body_pt`、`min_body_pt_measured`、`font_below_9pt`、`pdf_pages`、`pdf_min_pt`、`ops`、`max_steps`、`over_5_steps`、`exceptions`、`missing_say`、`missing_act`、`missing_escalate`、`escalation_roles`、`phone_hits`、`person_name_hits`。其中 `min_body_pt` 为验收下限本身，紧随其后的 `min_body_pt_measured` 才是从源文件量出来的值，两者分开打印，避免把要求当成实测结果。
+check_frontcard.py 输出这些字面量，便于逐项核对：`pages`、`min_body_pt`、`min_body_pt_measured`、`font_below_9pt`、`pdf_pages`、`pdf_min_pt`、`ops`、`max_steps`、`over_5_steps`、`exceptions`、`missing_say`、`missing_act`、`missing_escalate`、`escalation_roles`、`escalation_block_is_last_on_back`、`front_page_escalation_lines`、`phone_hits`、`person_name_hits`。其中 `min_body_pt` 为验收下限本身，紧随其后的 `min_body_pt_measured` 才是从源文件量出来的值，两者分开打印，避免把要求当成实测结果。
 
 scan.py 只扫文本类文件（.md/.py/.txt/.json/.yml/.yaml/.cfg/.ini），不扫 docs/checks 下的运行日志：日志是本扫描器自己的输出，一旦某次运行记下命中行，后续运行就会自我命中、失去幂等性。日志正文改由 verify.py 与 check_frontcard.py 的内容断言覆盖。
+
+版面取证可重跑：`python scripts/layout_log.py` 写 `docs/checks/layout.log`（每行文本的 `[x0,top -> x1,bottom]` 与逐页 `content_bottom`），`python scripts/render_pages.py` 重渲染两页 PNG。layout.log 里背面最后一行是升级岗位行（top=776），其下没有其他内容。
 
 ## 校验方法
 

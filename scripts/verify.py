@@ -265,6 +265,15 @@ def main():
     check("escalation_roles_listed", EXPECTED_ROLES, listed_roles)
     check("escalation_roles_extra", 0, len([r for r in listed_roles if r not in EXPECTED_ROLES]))
 
+    # Placement: the brief puts the escalation roles at the BOTTOM of the card,
+    # so the last block on the back page must be the role line, and the front
+    # page must not repeat the list.
+    non_empty_back = [l for l in back if l]
+    last_back = non_empty_back[-1] if non_empty_back else ""
+    check("escalation_block_is_last_on_back", True, bool(ROLE_LINE_RE.match(last_back)))
+    front_role_lines = [l for l in front if ROLE_LINE_RE.match(l) or l.startswith("升级对象")]
+    check("front_page_has_no_escalation_list", 0, len(front_role_lines))
+
     # ---- AC4: no telephone number, no personal name --------------------------
     card_text = front_text + "\n" + back_text
     phone_hits = find_phone_hits(card_text)

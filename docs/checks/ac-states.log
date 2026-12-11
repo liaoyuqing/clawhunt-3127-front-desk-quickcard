@@ -13,19 +13,20 @@ AC3 | 每条含先说什么 | 缺「先说什么」的场景数 == 0 | missing_s
 AC3 | 每条含再做什么 | 缺「再做什么」的场景数 == 0 | missing_act=0 | docs/checks/verify-run.log
 AC3 | 每条含转给谁 | 缺「转给谁」的场景数 == 0 | missing_escalate=0 | docs/checks/verify-run.log
 AC3 | 升级对象只写岗位 | 每条升级对象属于四类岗位；底部岗位清单与规定一致 | escalation_target_not_a_role=0；escalation_roles_listed=[会员经理, 招商顾问, 运营主管, 物业与安保]；escalation_roles_extra=0 | docs/checks/verify-run.log
+AC3 | 升级对象在卡片最底部（背面页尾）单列 | 背面最后一个非空段落 == 升级岗位行；正面不重复列该名单 | escalation_block_is_last_on_back=True；front_page_has_no_escalation_list=0；layout.log 背面末行 [40,776 -> 351,786] 升级对象（只写岗位）…，其下无内容 | docs/checks/verify-run.log；docs/checks/layout.log
 AC4 | 卡片中不出现任何电话号码 | 电话号码命中数 == 0 | phone_hits=0；card_has_no_long_digit_runs=0 | docs/checks/verify-run.log
 AC4 | 卡片中不出现任何人名 | 人名命中数 == 0 | person_name_hits=0 | docs/checks/verify-run.log
 交付 | 需求原文点名的 8 个异常场景全部覆盖 | 8 个场景与需求原文一一对应 | 核验码无效 / 预约已取消 / 提前 30 分钟以上到达 / 未报名却要求入场 / 候补用户到场 / 要求参观会员办公区 / 询问价格折扣 / 投诉洽谈室安排 | docs/checks/layout.log（背面 EX-01..EX-08 原文）
 交付 | Pad 首页 4 个入口在正面列出 | 4 个入口各出现 >= 1 次 | front_home_entry[访客登记]=3；[预约核验]=3；[活动签到]=3；[今日访客]=2 | docs/checks/verify-run.log
-交付 | 底部只写岗位、不写电话与人名 | 岗位清单恰为 4 类 | escalation_roles=4；escalation_roles_listed 与规定四岗位完全一致 | docs/checks/verify-run.log
+交付 | 底部只写岗位、不写电话与人名 | 岗位清单恰为 4 类，且位于整张卡片最底部 | escalation_roles=4；escalation_roles_listed 与规定四岗位完全一致；escalation_block_is_last_on_back=True | docs/checks/verify-run.log；docs/checks/layout.log
 交付 | 黑白打印可读 | 全部为黑字白底，无灰底承载关键信息 | 源文件未设置任何底纹或彩色文字；PDF 页面为纯白底 | source/front-desk-quickcard.docx；dist/front-desk-quickcard-A4.pdf
 交付 | 内容为虚构示例、无客户名称 | 命中客户名称与真实信息 == 0 | scan_hits=0（未完成标记与密钥/地址特征扫描全清） | docs/checks/scan.log
-交付 | 两页内容不溢出页面 | 正文块全部落在页边距内 | 正面内容底边 y=731pt、背面 y=767pt，均小于可排版下限 811pt | docs/checks/layout.log
-# 交叉核对：scripts/check_frontcard.py（独立于 verify.py 的第二套判据，2026-12-11 13:26 实跑，五种模式全部 CHECK_OK）
+交付 | 两页内容不溢出页面 | 正文块全部落在页边距内 | 正面内容底边 y=731.4pt、背面 y=785.6pt，均小于可排版下限 811.9pt；升级岗位行位于 776~786pt，仍在版心内 | docs/checks/layout.log
+# 交叉核对：scripts/check_frontcard.py（独立于 verify.py 的第二套判据，2026-12-11 13:53 实跑，五种模式全部 CHECK_OK）
 # 证据：docs/checks/check-frontcard-run.log
 AC1 | 页数与字号（第二套判据） | pages == 2；min_body_pt_measured >= 9；font_below_9pt == 0 | pages=2；min_body_pt=9（验收下限字面量）；min_body_pt_measured=10.0；font_below_9pt=0；pdf_pages=2；pdf_min_pt=10.0 | docs/checks/check-frontcard-run.log
 AC2 | 三个操作步数（第二套判据） | ops == 3；max_steps <= 5；over_5_steps == 0；标题声明步数 == 实际步数 | ops=3；max_steps=4；over_5_steps=0；ops_detail: 访客登记 4 预约核验 3 活动签到 4；declared/actual 三条全部一致 | docs/checks/check-frontcard-run.log
-AC3 | 八个场景三项（第二套判据） | exceptions == 8；missing_say/act/escalate == 0；escalation_roles == 4；每条升级对象属于四类岗位 | exceptions=8；missing_say=0；missing_act=0；missing_escalate=0；escalation_roles=4；EX-01..EX-08 逐条通过岗位判定 | docs/checks/check-frontcard-run.log
+AC3 | 八个场景三项（第二套判据） | exceptions == 8；missing_say/act/escalate == 0；escalation_roles == 4；每条升级对象属于四类岗位；岗位行在背面最末、正面不重复 | exceptions=8；missing_say=0；missing_act=0；missing_escalate=0；escalation_roles=4；escalation_block_is_last_on_back=True；front_page_escalation_lines=0；EX-01..EX-08 逐条通过岗位判定 | docs/checks/check-frontcard-run.log
 AC4 | 电话与人名（第二套判据） | phone_hits == 0；person_name_hits == 0 | phone_hits=0；person_name_hits=0 | docs/checks/check-frontcard-run.log
 
 # 匿名可达：仓库对不带认证头的 GET 返回 200（raw 与 api 两路），证据见 docs/checks/repo-anon.log

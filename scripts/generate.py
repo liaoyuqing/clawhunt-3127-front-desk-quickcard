@@ -3,9 +3,12 @@
 
 Front page: the four Pad home entries plus three operations (visitor registration,
 booking verification, event check-in), each operation with at most five steps,
-and a bottom band pointing at the back page and the four escalation roles.
+and a bottom band pointing at the back page. The front page deliberately does
+NOT list the escalation roles.
 Back page: eight exception scripts, each with say-first / act-next / escalate-to,
-plus a role-only escalation list and three front-desk red lines.
+the three front-desk red lines and the fictional-content note, and finally —
+as the very last block of the card, i.e. the bottom of the card — the
+role-only escalation list required by the brief.
 
 Typography: the front page carries few lines, so it uses the larger body size;
 the back page carries eight three-line scripts, so it uses the compact body size.
@@ -13,6 +16,7 @@ Both pages are black on white and stay at or above the 9pt floor so the card
 survives a black-and-white office printer. Every name, company, code and number
 printed on the card is fictional training material for a demo environment.
 """
+import datetime
 import os
 
 from docx import Document
@@ -96,7 +100,7 @@ FOOTER = "本卡为虚构示例，仅用于平台内部培训；Pad 界面名称
 FRONT_BOTTOM = [
     "「今日访客」是只读列表，用来核对离场时间，本卡不展开它的操作步骤。",
     "遇到上面三步以外的例外，翻到背面查 8 条口径：先说什么 / 再做什么 / 转给谁。",
-    "拿不准就升级（只写岗位）：" + " · ".join(ESCALATION_ROLES),
+    "需要升级时只写岗位；完整名单单列在整张卡片的最底部（背面页尾），正面不重复列。",
     "口径里没写的，不当场给结果、不当场作承诺。",
 ]
 
@@ -162,7 +166,17 @@ def build():
     normal.font.size = Pt(BACK["body"])
     normal.element.rPr.rFonts.set(qn("w:eastAsia"), "Microsoft YaHei")
 
-    doc.core_properties.title = "前台接待岗速查卡"
+    # Fixed core-property timestamps: document properties then read the same on
+    # every regeneration instead of drifting with the wall clock (the zip
+    # container itself still carries per-entry timestamps, so the .docx bytes
+    # are not claimed to be identical, only the visible content and properties).
+    props = doc.core_properties
+    props.title = "前台接待岗速查卡"
+    props.author = "generate.py"
+    props.last_modified_by = "generate.py"
+    props.revision = 1
+    props.created = datetime.datetime(2026, 12, 11, 0, 0, 0)
+    props.modified = datetime.datetime(2026, 12, 11, 0, 0, 0)
 
     # ---------------- FRONT PAGE ----------------
     F = FRONT
@@ -204,10 +218,13 @@ def build():
         add_para(doc, "转给谁：%s" % escalate, B["body"], B, space_after=1, indent=0.35)
 
     add_rule(doc)
+    add_para(doc, "前台三条红线：" + " · ".join(RED_LINES), B["body"], B, space_after=1)
+    add_para(doc, FOOTER, B["body"], B, space_after=2)
+    # The escalation list is the last block on the card: requirement says the
+    # bottom of the card lists the escalation roles, so nothing follows it.
+    add_rule(doc)
     add_para(doc, "升级对象（只写岗位）：" + " · ".join(ESCALATION_ROLES), B["body"], B, bold=True,
-             space_before=1, space_after=2)
-    add_para(doc, "前台三条红线：" + " · ".join(RED_LINES), B["body"], B, space_after=2)
-    add_para(doc, FOOTER, B["body"], B, space_after=0)
+             space_before=0, space_after=0)
 
     doc.save(OUT_DOCX)
     print("SAVED", OUT_DOCX)

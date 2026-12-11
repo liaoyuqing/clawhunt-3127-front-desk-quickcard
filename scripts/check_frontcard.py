@@ -169,7 +169,7 @@ def run_ops(front):
         report('home_entry[%s]' % entry, '>=1', n, n >= 1)
 
 
-def run_exceptions(back):
+def run_exceptions(front, back):
     print('--- AC3 back-page exception scripts ---')
     exs = parse_exceptions(back)
     missing_say = [e['code'] for e in exs if not e['say']]
@@ -186,6 +186,14 @@ def run_exceptions(back):
     report('missing_act', 0, len(missing_act), len(missing_act) == 0)
     report('missing_escalate', 0, len(missing_esc), len(missing_esc) == 0)
     report('escalation_roles', 4, len(roles), len(roles) == 4)
+    last_line = back[-1] if back else ''
+    is_last = bool(V.ROLE_LINE_RE.match(last_line))
+    print('escalation_block_is_last_on_back=%s' % is_last)
+    report('escalation_block_is_last_on_back', True, is_last, is_last)
+    front_role_lines = [l for l in front if V.ROLE_LINE_RE.match(l) or l.startswith('升级对象')]
+    print('front_page_escalation_lines=%d' % len(front_role_lines))
+    report('front_page_has_no_escalation_list', 0, len(front_role_lines),
+           len(front_role_lines) == 0)
     for e in exs:
         print('   %s %s' % ('EX-' + e['code'], e['name']))
         ok = e['esc'] in V.EXPECTED_ROLES
@@ -237,7 +245,7 @@ def main(argv):
     if args.ops or not picked:
         run_ops(front)
     if args.exceptions or not picked:
-        run_exceptions(back)
+        run_exceptions(front, back)
     if args.privacy or not picked:
         run_privacy(front, back)
 

@@ -1,6 +1,6 @@
-﻿# check_frontcard.py real runs -- generated 2026-12-11 13:25:58 +08:00
+# check_frontcard.py real run — default + four mode runs (2026-12-11, repo root)
 
-=== python scripts/check_frontcard.py (default, all four ACs) ===
+===== python scripts/check_frontcard.py    # default: all four checks =====
 --- AC1 pages and body font size (read from the source file) ---
 pages=2
 min_body_pt=9
@@ -22,6 +22,8 @@ missing_say=0
 missing_act=0
 missing_escalate=0
 escalation_roles=4
+escalation_block_is_last_on_back=True
+front_page_escalation_lines=0
    EX-01 核验码无效
    EX-02 预约已取消
    EX-03 访客提前 30 分钟以上到达
@@ -36,9 +38,9 @@ person_name_hits=0
 --------------------------------------------------------
 failed_checks=0
 CHECK_OK
-exit=0
+EXIT=0
 
-=== --font ===
+===== python scripts/check_frontcard.py --font =====
 --- AC1 pages and body font size (read from the source file) ---
 pages=2
 min_body_pt=9
@@ -49,9 +51,9 @@ pdf_min_pt=10.0
 --------------------------------------------------------
 failed_checks=0
 CHECK_OK
-exit=0
+EXIT=0
 
-=== --ops ===
+===== python scripts/check_frontcard.py --ops =====
 --- AC2 front-page operations ---
 ops=3
 max_steps=4
@@ -63,15 +65,17 @@ ops_detail: 访客登记 4 预约核验 3 活动签到 4
 --------------------------------------------------------
 failed_checks=0
 CHECK_OK
-exit=0
+EXIT=0
 
-=== --exceptions ===
+===== python scripts/check_frontcard.py --exceptions =====
 --- AC3 back-page exception scripts ---
 exceptions=8
 missing_say=0
 missing_act=0
 missing_escalate=0
 escalation_roles=4
+escalation_block_is_last_on_back=True
+front_page_escalation_lines=0
    EX-01 核验码无效
    EX-02 预约已取消
    EX-03 访客提前 30 分钟以上到达
@@ -83,13 +87,14 @@ escalation_roles=4
 --------------------------------------------------------
 failed_checks=0
 CHECK_OK
-exit=0
+EXIT=0
 
-=== --privacy ===
+===== python scripts/check_frontcard.py --privacy =====
 --- AC4 no telephone number, no personal name ---
 phone_hits=0
 person_name_hits=0
 --------------------------------------------------------
 failed_checks=0
 CHECK_OK
-exit=0
+EXIT=0
+
